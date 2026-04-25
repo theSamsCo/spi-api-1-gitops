@@ -5,119 +5,119 @@ nameOverride: ""
 fullnameOverride: ""
 replicaCount: 1
 image:
-    registry: us-east1-docker.pkg.dev
-    project: healthy-earth-493421-t2
-    namespace: spi
-    repository: spi-api-1
-    tag: latest
-    pullPolicy: IfNotPresent
-    pullSecrets: []
+  registry: us-east1-docker.pkg.dev
+  project: healthy-earth-493421-t2
+  namespace: spi
+  repository: spi-api-1
+  tag: latest-dev
+  pullPolicy: IfNotPresent
+  pullSecrets: []
 serviceAccount:
-    create: true
-    automount: true
-    annotations: {}
-    name: ""
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
 podAnnotations: {}
 podLabels: {}
 podSecurityContext: {}
 securityContext: {}
 service:
-    type: ClusterIP
-    port: 80
-    targetPort: 8080
-    annotations: {}
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+  annotations: {}
 container:
-    ports:
-        - name: http
-          containerPort: 8080
-          protocol: TCP
+  ports:
+    - name: http
+      containerPort: 8080
+      protocol: TCP
 resources:
-    requests:
-        cpu: 100m
-        memory: 128Mi
-    limits:
-        cpu: 500m
-        memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
 probes:
-    liveness:
-        enabled: true
-        path: /health/liveness
-        initialDelaySeconds: 20
-        periodSeconds: 10
-        timeoutSeconds: 2
-        failureThreshold: 3
-    readiness:
-        enabled: true
-        path: /health/readiness
-        initialDelaySeconds: 10
-        periodSeconds: 5
-        timeoutSeconds: 2
-        failureThreshold: 3
-    startup:
-        enabled: true
-        path: /health/liveness
-        periodSeconds: 5
-        timeoutSeconds: 2
-        failureThreshold: 12
+  liveness:
+    enabled: true
+    path: /health/liveness
+    initialDelaySeconds: 20
+    periodSeconds: 10
+    timeoutSeconds: 2
+    failureThreshold: 3
+  readiness:
+    enabled: true
+    path: /health/readiness
+    initialDelaySeconds: 10
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 3
+  startup:
+    enabled: true
+    path: /health/liveness
+    periodSeconds: 5
+    timeoutSeconds: 2
+    failureThreshold: 12
 autoscaling:
-    enabled: true
-    minReplicas: 2
-    maxReplicas: 10
-    behavior: {}
-    targetCPUUtilizationPercentage: 70
-    targetMemoryUtilizationPercentage: 80
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  behavior: {}
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
 pdb:
-    enabled: true
-    minAvailable: 1
+  enabled: true
+  minAvailable: 1
 nodeSelector: {}
 tolerations: []
 affinity: {}
 env: []
 envFrom:
-    configMapRefs: []
-    secretRefs: []
+  configMapRefs: []
+  secretRefs: []
 configMap:
-    enabled: true
-    data:
-        APP_ENV: ""
+  enabled: true
+  data:
+    APP_ENV: ""
 secret:
-    enabled: false
-    type: Opaque
+  enabled: false
+  type: Opaque
 ingress:
-    internal:
-        enabled: true
-        className: nginx-internal
-        annotations:
-            nginx.ingress.kubernetes.io/proxy-body-size: 20m
-            nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
-        hosts:
-            - host: spi-api-1-dev.internal.company.local
-              paths:
-                - path: /
-                  pathType: Prefix
-        tls: []
-    external:
-        enabled: false
-        className: nginx
-        annotations:
-            nginx.ingress.kubernetes.io/proxy-body-size: 20m
-            nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
-        hosts:
-            - host: spi-api-1-dev.company.com
-              paths:
-                - path: /
-                  pathType: Prefix
-        tls: []
+  internal:
+    enabled: true
+    className: nginx-internal
+    annotations:
+      nginx.ingress.kubernetes.io/proxy-body-size: 20m
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    hosts:
+      - host: spi-api-1-dev.internal.company.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+  external:
+    enabled: false
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/proxy-body-size: 20m
+      nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    hosts:
+      - host: spi-api-1-dev.company.com
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
 networkPolicy:
-    enabled: false
-    ingress: []
-    egress: []
-    policyTypes:
-        - Ingress
-        - Egress
+  enabled: false
+  ingress: []
+  egress: []
+  policyTypes:
+    - Ingress
+    - Egress
 serviceMonitor:
-    enabled: false
-    interval: 30s
-    scrapeTimeout: 10s
-    path: /metrics
-    labels: {}
+  enabled: false
+  interval: 30s
+  scrapeTimeout: 10s
+  path: /metrics
+  labels: {}
