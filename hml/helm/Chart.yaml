@@ -1,0 +1,9 @@
+apiVersion: v2
+name: spi-api-1
+description: Helm chart for spi-api-1
+type: application
+version: 0.1.0
+dependencies:
+  - name: standard-aplic
+    version: "0.1.0"
+    repository: "oci://us-east1-docker.pkg.dev/healthy-earth-493421-t2/standard-aplic"
